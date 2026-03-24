@@ -1,0 +1,890 @@
+/* 基本設定：すべての見出しにBodoniを適用 */
+h1, h2, h3 {
+  font-family: "Bodoni Moda", "Yu Mincho", "游明朝", serif;
+  /* 2026年のトレンド：少し文字間を広げると高級感が出ます */
+  letter-spacing: 0.05em;
+}
+
+/* h1: 店名やメインキャッチ（2.5rem） */
+h1 {
+  font-size: 2.3rem;
+  font-style: italic; /* 優雅な印象 */
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+/* h2: セクション見出し（Menu, Accessなど） */
+h2 {
+  font-size: 1.8rem;   /* h1との差を明確にするサイズ */
+  font-style: normal; /* 読みやすさを優先して正体に */
+  font-weight: 700;
+  color: #c0392b;     /* アクセントの赤 */
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* h3: 小見出し（Pasta, Pizza, Lunch Courseなど） */
+h3 {
+  font-size: 1.3rem;   /* 本文より一回り大きいサイズ */
+  font-style: italic; /* メニュー項目としてお洒落に見せる */
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+
+p {
+  /* 日本語が美しく、Bodoniとも馴染む明朝体 */
+  font-family: "Yu Mincho", "游明朝", "Hiragino Mincho ProN", serif;
+  font-size: 1rem;           /* 標準的なサイズ（約16px） */
+  line-height: 1.8;          /* 行間を広めにとると読みやすく、高級感が出ます */
+  color: #2c2424; /* 非常に濃い茶色に近い黒 */
+  font-weight: 500;（少しだけ太くする）
+}
+
+
+
+/* リセットと基本スタイル */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: 'Roboto', 'Hiragino Sans', 'Meiryo', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #fff;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ヘッダー */
+header {
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #C41E3A;
+    letter-spacing: 1px;
+}
+
+.logo-subtext {
+    font-size: 14px;
+    color: #666;
+    margin-top: 2px;
+}
+
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+}
+
+.nav-menu li {
+    margin-left: 30px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #C41E3A;
+}
+
+/* --- メインビジュアル（スライダー）設定 --- */
+
+/* 1. スライダー全体のエリア */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 80vh;      /* 画面の高さ80% */
+    min-height: 600px; /* 小さくなりすぎないように */
+    overflow: hidden;
+    margin-top: 70px;  /* ヘッダーの高さ分 */
+}
+
+/* 2. 画像のサイズを統一 */
+.slider img {
+    width: 100%;
+    height: 80vh;
+    min-height: 600px;
+    object-fit: cover; /* 比率を保って隙間なく埋める */
+    vertical-align: bottom;
+}
+
+/* 3. 画像の上の暗い膜（オーバーレイ） */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 5;        /* 画像(無指定)より上、文字(10)より下 */
+    pointer-events: none; /* 下のスライダー操作を邪魔しない */
+}
+
+/* 4. 文字コンテンツ（中央配置） */
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;       /* 一番上 */
+    text-align: center;
+    color: white;
+    width: 100%;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+/* 5. Slickの矢印やドットの調整 */
+.slick-dots {
+    bottom: 20px;
+    z-index: 15;
+}
+.slick-dots li button:before {
+    color: #fff !important;
+}
+.slick-prev, .slick-next {
+    z-index: 15;
+}
+
+/* ボタン */
+.btn {
+    display: inline-block;
+    background-color: #C41E3A;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+    border: 2px solid #C41E3A;
+}
+
+.btn:hover {
+    background-color: transparent;
+    color: #C41E3A;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #C41E3A;
+    border: 2px solid #C41E3A;
+}
+
+.btn-secondary:hover {
+    background-color: #C41E3A;
+    color: white;
+}
+
+/* セクション共通 */
+.section {
+    padding: 80px 0;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 50px;
+}
+
+/* コンセプト */
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.about-image {
+    flex: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s;
+}
+
+/* 画像をクリックすると１．０５倍になる */
+.about-image:hover img {
+    transform: scale(1.05);
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.about-text p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #555;
+}
+
+/* メニュー */
+.menu-section {
+    background-color: #f9f5f0;
+}
+
+.menu-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.menu-card {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s;
+}
+
+.menu-card:hover {
+    transform: translateY(-10px);
+}
+
+.menu-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.menu-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+/* 画像をクリックすると1.1倍になる */
+.menu-card:hover .menu-image img {
+    transform: scale(1.1);
+}
+
+/* 値段を赤丸で囲む */
+.price {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background-color: #C41E3A;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.menu-content {
+    padding: 20px;
+    text-align: center;
+}
+
+.menu-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.menu-content p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.menu-button {
+    text-align: center;
+}
+
+/* アクセス */
+.access-content {
+    display: flex;
+    gap: 50px;
+}
+
+.access-info {
+    flex: 1;
+}
+
+.access-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.info-item {
+    display: flex;
+    margin-bottom: 25px;
+}
+
+.info-item i {
+    color: #C41E3A;
+    font-size: 1.2rem;
+    margin-right: 15px;
+    margin-top: 5px;
+}
+
+.info-label {
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.access-map {
+    flex: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    min-height: 350px;
+}
+
+/* 予約 */
+.reservation-content {
+    display: flex;
+    gap: 50px;
+}
+
+.reservation-info {
+    flex: 1;
+}
+
+.reservation-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.reservation-info p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #555;
+}
+
+.phone-reservation {
+    display: flex;
+    align-items: center;
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #f9f5f0;
+    border-radius: 10px;
+}
+
+.phone-reservation i {
+    font-size: 2rem;
+    color: #C41E3A;
+    margin-right: 20px;
+}
+
+.phone-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #C41E3A;
+    margin-top: 5px;
+}
+
+.reservation-form {
+    flex: 1;
+    background-color: #f9f5f0;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.reservation-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    padding: 30px;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: 'Roboto', sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #C41E3A;
+}
+
+.reservation-form .btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+/* フッター */
+footer {
+    background-color: #333;
+    color: white;
+    padding: 60px 0 30px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.footer-logo h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.footer-logo p {
+    color: #aaa;
+}
+
+.footer-links {
+    display: flex;
+    gap: 60px;
+}
+
+.footer-nav h3,
+.footer-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.footer-nav ul {
+    list-style: none;
+}
+
+.footer-nav li {
+    margin-bottom: 10px;
+}
+
+.footer-nav a {
+    color: #aaa;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-nav a:hover {
+    color: #fff;
+}
+
+.footer-info p {
+    color: #aaa;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 30px;
+    border-top: 1px solid #444;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    color: #aaa;
+    font-size: 1.2rem;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: #fff;
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 992px) {
+    .about-content,
+    .access-content,
+    .reservation-content {
+        flex-direction: column;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 40px;
+    }
+    
+    .footer-links {
+        flex-direction: column;
+        gap: 40px;
+    }
+    
+    .hero-content h2 {
+        font-size: 2.8rem;
+    }
+}
+
+    
+    .hero {
+        height: 70vh;
+        min-height: 500px;
+        margin-top: 70px;
+    }
+    
+    .hero-content h2 {
+        font-size: 2.2rem;
+    }
+    
+    .hero-content p {
+        font-size: 1.1rem;
+    }
+    
+    .section {
+        padding: 60px 0;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    
+
+
+/* 【追加1】768px以下の時だけ動くように囲む */
+@media (max-width: 768px) {
+    .modal-gallery {
+        gap: 10px;
+        padding: 10px;
+    }
+    .modal-gallery a {
+        width: calc(50% - 10px); 
+    }
+    .modal-gallery img {
+        width: 100%;
+        height: 150px;
+    }
+    .lb-image, .lb-outerContainer {
+        width: 100% !important;
+        height: auto !important;
+    }
+} /* ←閉じカッコを忘れずに */
+
+
+
+/* スマホ用 */
+
+@media (max-width: 576px) {
+    .hero {
+        height: 60vh;
+        min-height: 400px;
+    }
+    
+    .hero-content h2 {
+        font-size: 1.8rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .btn {
+        padding: 10px 25px;
+        font-size: 1rem;
+    }
+}
+
+/* 【追加2】576px以下の設定の最後に入れる */
+    .modal-gallery a {
+        width: 100%; /* 小さいスマホで1列にする */
+    }
+    .modal-gallery img {
+        height: 200px;
+    }
+
+
+/* モーダルウィンドウ */
+/* 【モーダルウィンドウ】 */
+
+/* 強制的に「横3列」のマス目を作る設定 */
+.modal-gallery {
+    display: grid !important;
+    /* 300pxの列を3つ作り、隙間を20pxにする */
+    grid-template-columns: repeat(3, 300px) !important;
+    gap: 20px !important;
+    justify-content: center !important; /* 全体を中央寄せ */
+    max-width: 1000px !important; 
+    margin: 50px auto !important;
+    /* だんだんになるのを防ぐため縦の整列を固定 */
+    align-items: start !important;
+}
+
+/* リンク：枠からはみ出さないように固定 */
+.modal-gallery a {
+    display: block !important;
+    width: 300px !important;
+    height: 200px !important;
+    margin: 0 !important; /* 余計な余白をリセット */
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+/* 画像（サムネイル）：枠にぴったり合わせる */
+.modal-gallery img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* 拡大画面（Lightbox2）のサイズを一定に揃える設定 */
+
+/* 外側の枠を固定 */
+.lb-outerContainer {
+    width: 600px !important;  /* お好みの横幅に固定 */
+    height: 450px !important; /* お好みの高さに固定 */
+    background-color: #fff;
+}
+
+/* 中の画像を枠にピッタリ合わせる */
+.lb-image {
+    width: 600px !important;  /* 外枠と同じ数値 */
+    height: 450px !important; /* 外枠と同じ数値 */
+    object-fit: cover !important; /* これでバラバラな比率の画像も綺麗に切り抜かれます */
+    border: none !important;
+}
+
+/* スマホでは画面からはみ出さないように自動調整 */
+@media (max-width: 640px) {
+    .lb-outerContainer, .lb-image {
+        width: 100% !important;
+        height: auto !important;
+        max-width: 90vw !important;
+    }
+}
+
+/* スマホ対応（画面が狭くなったら1列にする） */
+@media (max-width: 960px) {
+    .modal-gallery {
+        grid-template-columns: repeat(auto-fit, 300px) !important;
+    }
+}
+
+
+/* --- ハンバーガーメニューの設定 --- */
+
+
+    .nav-menu a {
+        font-size: 1.5rem;
+        color: #333;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+
+/* アイコン自体の色と大きさを指定 */
+.menu-toggle i {
+    color: #C41E3A !important; /* イタリアンな赤 */
+    font-size: 35px !important; /* 大きくする */
+    display: block !important;
+}
+
+
+
+
+header .container {
+    max-width: 100% !important; /* 横幅の制限を解除する */
+}
+
+
+
+/* ============================================
+   ハンバーガーメニュー：トラットリア・モダン版
+   ============================================ */
+
+/* 1. メニュー本体：温かみのあるアイボリー背景 */
+.nav-menu {
+    position: fixed;
+    top: auto;
+    bottom: -100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 85%;
+    /* パスタや石壁をイメージした温かいアイボリー */
+    background-color: #f9f5eb; 
+    /* 上部にイタリアンカラーの3色ラインを細く入れる */
+    border-top: 12px solid #008c45; /* 緑の太線 */
+    border-bottom: 25px solid #cd212a; /* 底に赤のアクセント（閉じると見えない隠し味） */
+    transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: 9999;
+    border-radius: 40px 40px 0 0; 
+    box-shadow: 0 -20px 50px rgba(0,0,0,0.2);
+    overflow-y: auto;
+    display: block !important; /* 強制表示設定 */
+}
+
+/* 2. メニューが開いた時 */
+.nav-menu.active {
+    bottom: 0 !important;
+}
+
+/* 3. メニューの中のリスト（配置） */
+.nav-menu ul {
+    list-style: none;
+    padding: 80px 0; /* 上に余裕を持たせて見やすく */
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.nav-menu ul li {
+    width: 85%;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* 4. リンク（文字）：高級感のあるフォント設定 */
+.nav-menu ul li a {
+    text-decoration: none;
+    /* 熟成されたバルサミコのような深い茶色 */
+    color: #3e2723;
+    font-size: 22px;
+    font-weight: 700;
+    display: block;
+    padding: 18px 0;
+    text-align: center;
+    letter-spacing: 0.2em; /* 文字の間隔を広げてエレガントに */
+    /* かすかに見えるアンティークな下線 */
+    border-bottom: 2px dashed #d7ccc8;
+    transition: 0.3s;
+}
+
+/* 5. ホバー（選択時）：トマトレッドとフォークのイメージ */
+.nav-menu ul li a:hover {
+    color: #cd212a; /* 鮮やかなイタリアンレッド */
+    border-bottom: 2px solid #cd212a;
+    transform: scale(1.05); /* 少し大きくして「選んでる感」を出す */
+    background-color: rgba(205, 33, 42, 0.05); /* ほんのり背景を赤く */
+}
+
+/* 6. ハンバーガーボタン：ここもオリーブ色に */
+.menu-toggle {
+    background: none;
+    border: none;
+    color: #004d40; /* 深いオリーブグリーン */
+    font-size: 30px;
+    cursor: pointer;
+    padding: 10px;
+    display: flex;         
+    flex-direction: column;
+    align-items: center;
+    z-index: 10000;
+    position: relative;
+}
+
+/* 7. ボタンの下のMENU文字 */
+.menu-toggle span {
+    font-size: 11px;
+    font-weight: 900;
+    color: #004d40;
+    letter-spacing: 0.2em;
+    margin-top: 4px;
+}

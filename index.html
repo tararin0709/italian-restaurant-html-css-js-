@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trattoria Bella Pasta | 本場イタリアンパスタ専門店</title>
+    <link rel="stylesheet" href="css/style.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+
+    <!-- モーダルウィンドウ用のCSS -->
+    <link rel="stylesheet" href="css/lightbox.min.css">
+
+    <!-- Font Awesomeの「自分のKitコード」 ヘッド内にはること -->
+    <script src="https://kit.fontawesome.com/a48fcfc3e8.js" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+
+
+<!-- Google FontsからBodoni Modaを読み込むコード -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com" rel="stylesheet">
+
+</head>
+
+
+
+<body>
+<header>
+    <div class="container">
+        <div class="header-inner">
+            <h1 class="logo">
+    <!-- aタグで囲む。display: blockを入れることで2行のレイアウトを維持します -->
+    <a href="#access" style="text-decoration: none; color: inherit; display: block;">
+        <span class="logo-text" style="display: block;">Trattoria</span>
+        <span class="logo-subtext" style="display: block;">Bella Pasta</span>
+    </a>
+            </h1>
+
+
+        <!-- ハンバーガーメニュー -->
+<nav class="nav-menu" id="nav-menu">
+  <ul>
+    <li><a href="#home" onclick="toggleMenu()">ホーム</a></li>
+    <li><a href="#about" onclick="toggleMenu()">当店について</a></li>
+    <li><a href="#modal" onclick="toggleMenu()">Menu Gallery</a></li>
+    <li><a href="#menu" onclick="toggleMenu()">メニュー</a></li>
+    <li><a href="#wine" onclick="toggleMenu()">ワインリスト</a></li>
+    <li><a href="#access" onclick="toggleMenu()">アクセス</a></li>
+    <li><a href="#reservation" onclick="toggleMenu()">予約</a></li>
+    <li>
+      <a href="http://localhost/HW_htmlcss2/TrattoriaBellaPasta/index.php/2026/03/04/new/" 
+         target="_blank" rel="noopener noreferrer" 
+         onclick="toggleMenu()">
+        当店ブログ
+      </a>
+    </li>
+    <li>
+    <a href="http://localhost/HW_htmlcss2/TrattoriaBellaPasta/index.php/contact/" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       onclick="toggleMenu()">
+      Contact us
+    </a>
+  </li>
+  </ul>
+</nav>
+            
+            <!-- 赤い三本線ボタン -->
+           <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+    <i class="fas fa-bars"></i>
+   <span>MENU</span>
+</button>
+
+        </div>
+    </div>
+</header>
+
+
+    <!-- メインビジュアル　スライドショー -->
+    <section class="hero" id="home">
+
+        <div class="slider">
+            <div><img src="images/料理(0).jpg" alt="0"></div>
+            <div><img src="images/料理(1).jpg" alt="1"></div>
+            <div><img src="images/料理(3).jpg" alt="3"></div>
+            <div><img src="images/料理(4).jpg" alt="4"></div>
+            <div><img src="images/チーズの盛り合わせ.jpg" alt="チーズ"></div>
+            <div><img src="images/料理(5).jpg" alt="5"></div>
+            <div><img src="images/ワイン.jpg" alt="ワイン"></div>
+            <div><img src="images/料理(7).jpg" alt="7"></div>
+            <div><img src="images/料理(8).jpg" alt="8"></div>
+            <div><img src="images/料理(9).jpg" alt="9"></div>
+            <div><img src="images/店の前の様子.jpg" alt="2"></div>
+            <div><img src="images/料理(10).jpg" alt="10"></div>
+            <div><img src="images/料理人.jpg" alt="12"></div>
+        </div>
+
+        <div class="hero-content">
+            <h1>「ひと口で、イタリアの情熱が溢れ出す。」</h1>
+    <h3>南イタリアの太陽が育てた濃厚なトマトと、毎日打つ生パスタ。
+<br>厳選された旬の素材が奏でる、本物のイタリアンをご堪能ください。</h3>
+            <a href="#reservation" class="btn">ご予約はこちら</a>
+            
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+
+
+    <!-- コンセプト -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">当店のこだわり</h2>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src= "images/肉料理.jpg" alt="肉料理">
+                </div>
+                <div class="about-text">
+                    <h3>本場イタリアの味を再現</h3>
+                    <p>Trattoria Bella Pastaでは、<br>
+                        イタリア産の最高級デュラム小麦セモリナ粉を使用し
+                        <br>毎日職人が手打ちする生パスタを提供しています</p>
+                    <p>トマトは南イタリア・プーリア州のものを直接輸入し
+                        <br>オリーブオイルはトスカーナ州のものを厳選<br>
+                        素材一つひとつにこだわり
+                        <br>本場の味をご提供いたします。</p>
+                    <p>パスタの茹で加減はアルデンテにこだわり
+                        <br>イタリアで食べるのと同じ食感をお楽しみいただけます</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- モーダルウィンドウ -->
+<section class="section gallery-section" id="modal">
+    <div class="container">
+        <h2 class="section-title">Menu Gallery</h2>
+        <p class="section-subtitle">写真をクリックすると大きく表示されます</p>
+
+        <div class="modal-gallery">
+            <!-- 1段目 -->
+            <a href="images/黄金の誘惑。究極の濃厚卵が絡みつく「至高のカルボナーラ」.jpg" data-lightbox="menu" data-title="黄金の誘惑。究極の濃厚卵が絡みつく「至高のカルボナーラ」">
+                <img src="images/黄金の誘惑。究極の濃厚卵が絡みつく「至高のカルボナーラ」.jpg" width="300">
+            </a>
+            <a href="images/「肉を喰らう」ボロネーゼ 〜粗挽き塊肉の贅沢煮込み〜.jpg" data-lightbox="menu" data-title="「肉を喰らう」ボロネーゼ 〜粗挽き塊肉の贅沢煮込み〜">
+                <img src="images/「肉を喰らう」ボロネーゼ 〜粗挽き塊肉の贅沢煮込み〜.jpg" width="300">
+            </a>
+            <a href="images/イタリア・アルバ産 “白い宝石” の贅沢白トリュフのパスタ.jpg" data-lightbox="menu" data-title="イタリア・アルバ産 “白い宝石” の贅沢白トリュフのパスタ">
+                <img src="images/イタリア・アルバ産 “白い宝石” の贅沢白トリュフのパスタ.jpg" width="300">
+            </a>
+
+            <!-- 2段目 -->
+            <a href="images/自家製窯焼きピザ食べ放題.jpg" data-lightbox="menu" data-title="自家製窯焼きピザ食べ放題">
+                <img src="images/自家製窯焼きピザ食べ放題.jpg" width="300">
+            </a>
+            <a href="images/ブルーレアステーキ プライム・タリアータ ～至高のアル・サングエ～.jpg" data-lightbox="menu" data-title="ブルーレアステーキ プライム・タリアータ ～至高のアル・サングエ～">
+                <img src="images/ブルーレアステーキ プライム・タリアータ ～至高のアル・サングエ～.jpg" width="300">
+            </a>
+            <a href="images/「切り立て」の極薄ヴェール。24ヶ月熟成プロシュートの絨毯（じゅうたん）.jpg" data-lightbox="menu" data-title="「切り立て」の極薄ヴェール。24ヶ月熟成プロシュートの絨毯（じゅうたん）">
+                <img src="images/「切り立て」の極薄ヴェール。24ヶ月熟成プロシュートの絨毯（じゅうたん）.jpg" width="300">
+            </a>
+
+            <!-- 3段目（追加分） -->
+            <a href="images/天使が恋したパンナコッタ.jpg" data-lightbox="menu" data-title="天使が恋したパンナコッタ">
+                <img src="images/天使が恋したパンナコッタ.jpg" width="300">
+            </a>
+            <a href="images/奇跡のティラミス.jpg" data-lightbox="menu" data-title="奇跡のティラミス">
+                <img src="images/奇跡のティラミス.jpg" width="300">
+            </a>
+            <a href="images/ねっとり、至福。濃密イタリアンプリン.jpg" data-lightbox="menu" data-title="ねっとり、至福。濃密イタリアンプリン">
+                <img src="images/ねっとり、至福。濃密イタリアンプリン.jpg" width="300">
+            </a>
+        </div> <!-- modal-gallery ここで閉じる -->
+
+    </div> <!-- container 閉じる -->
+</section>
+
+
+    <!-- メニュー -->
+    <section class="section menu-section" id="menu">
+        <div class="container">
+            <h2 class="section-title">Passione di Pasta（パッシオーネ・ディ・パスタ）</h2>
+            <p class="section-subtitle">旬の旨みをギュッと一皿に。<br>厳選した素材と、職人のこだわりが詰まったソースが奏でる、<br>最高級のハーモニーをお愉しみください。</p>
+
+            <div class="menu-items">
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src= "images/カルボナーラ.jpg" alt="カルボナーラ">
+                        <span class="price">¥1,480</span>
+                    </div>
+                    <div class="menu-content">
+                        <h3>カルボナーラ<br>(Carbonara)</h3>
+                        <p>ローマ発祥のパスタ<br>卵とペコリーノチーズ<br>グアンチャーレの旨味が<br>凝縮された一品</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src= "images/ボロネーゼ.jpg" alt="ボロネーゼ">
+                        <span class="price">¥1,580</span>
+                    </div>
+                    <div class="menu-content">
+                        <h3>ボロネーゼ<br>(Bolognese)</h3>
+                        <p>ボローニャ伝統の<br>ミートソースパスタ<br>8時間かけて煮込んだソースが<br>絶品です</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src= "images/ペペロンチーノ.jpg" alt="ペペロンチーノ">
+                        <span class="price">¥1,280</span>
+                    </div>
+                    <div class="menu-content">
+                        <h3>ペペロンチーノ<br>(Spaghetti aglio e olio)</h3>
+                        <p>シンプルながら奥深い味わい<br>オリーブオイルと唐辛子<br>にんにくの香りが食欲をそそります</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src= "images/ジェノベーゼ.jpg" alt="ジェノベーゼ">
+                        <span class="price">¥1,380</span>
+                    </div>
+                    <div class="menu-content">
+                        <h3>ジェノベーゼ<br>(Genovese)</h3>
+                        <p>バジルソースの爽やかな香りが特徴<br>ジェノバ風の伝統的な味を<br>お楽しみください</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src= "images/ボンゴレビアンコ.jpg" alt="ボンゴレ・ビアンコ">
+                        <span class="price">¥1,600</span>
+                    </div>
+                    <div class="menu-content">
+                        <h3>ボンゴレ・ビアンコ<br> (Vongole Bianco)</h3>
+                        <p>あさりの旨味を存分に活かした<br>白ワイン風味のパスタです<br>トマトを加えたものは<br>「ボンゴレ・ロッソ」と呼ばれます</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src= "images/プッタネスカ.jpg" alt="プッタネスカ">
+                        <span class="price">¥1,780</span>
+                    </div>
+                    <div class="menu-content">
+                        <h3>プッタネスカ<br> (Puttanesca)</h3>
+                        <p>アンチョビ、オリーブ、ケッパー<br>唐辛子をトマトソースに加えた<br>刺激的な塩気と辛味が特徴の<br>「娼婦風」という意味を持つパスタ</p>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- ワインリスト -->
+    <section class="section menu-section" id="wine">
+        <div class="container">
+            <h2 class="section-title">ワインリスト<br>
+                カルタ・ディ・ヴィーニ (Carta dei Vini)</h2>
+            <p class="section-subtitle">美食を完成させる最後のピース。料理と響き合う「至高のマリアージュ・セレクション」
+</p>
+
+            <div class="menu-items">
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src= "images/キャンティ・クラシッコ.jpg" alt="キャンティ・クラシッコ">
+                        <span class="price">¥3,980</span>
+                    </div>
+                    <div class="menu-content">
+                        <h3>キャンティ・クラシッコ
+                            <br>（Chianti Classico）</h3>
+                        <p>イタリアワインの中でもとくに有名なのが、
+                            「キャンティ・クラシッコ」。<br>
+
+サンジョヴェーゼ種をメインに造られる<br>
+赤ワインで、飲み口が良く<br>
+食事と合わせやすいのが特徴です。<br>
+こちらも食中酒、とくにお肉に合わせるのが
+おすすめなキャンティ・クラシッコ。<br>
+
+深いコクとタンニン、バニラの柔らかい香りの複雑なハーモニー。
+後から追ってくるクリアな果実味にうっとりさせられます。</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src= "images/バローネ リカーゾリ.jpg" alt="バローネ リカーゾリ">
+                        <span class="price">¥3,580</span>
+                    </div>
+                    <div class="menu-content">
+                        <h3>バローネ リカーゾリ<br>(Barone Ricasoli)</h3>
+                        <p>キャンティ クラッシコの中でも有名なワイナリーの一つ、「バローネ リカーゾリ」。<br>
+
+昨今は樽控えめの繊細なスタイルのものが<br>増えてきており、<br>日本の食卓にも<br>合わせやすい味わいとなっています。<br>
+
+黒い果実がまろやか。<br>
+ボディはコクがありしっかり。<br>
+繊細なタンニンと<br>
+穏やかな酸味のバランスもよく、<br>
+呑み飽きないおいしさです。</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src= "images/ロベルト・ストゥッキ.jpg" alt="ロベルト・ストゥッキ">
+                        <span class="price">¥4,280</span>
+                    </div>
+                    <div class="menu-content">
+                        <h3>ロベルト・ストゥッキ<br>(Roberto Stucchi)</h3>
+                        <p>トスカーナでもキアンティ・クラッシコの<br>スペシャリストとして知られるワイナリー、「バディア・ア・コルティブオーノ」。<br>
+
+普段の食事と一緒に楽しみたいときは、<br>こちらの手に入りやすい<br>赤ワインを選ぶのがおすすめ。<br>バランスの良い果実味と酸味、タンニン。<br>
+
+ゆったりと心地よい余韻もたまりません。<br>この値段で楽しめるワインとは思えない<br>おいしさに驚くはずです！<br>「（有名な名門ワイナリーの）バディア・ア・コルティブオーノが造っている、<br>（醸造家の名前を冠した）ロベルト・ストゥッキというワイン」<br></p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src= "images/ポッジョ・チヴェッタ・リゼルヴァ.jpg" alt="ポッジョ・チヴェッタ・リゼルヴァ">
+                        <span class="price">¥3,380</span>
+                    </div>
+                    <div class="menu-content">
+                        <h3>ポッジョ・チヴェッタ・<br>リゼルヴァ<br>(Poggio Civetta Riserva)</h3>
+                        <p>1000年の歴史を持つ<br>ワイナリーが手掛ける、<br>個性的なキャンティ・クラシッコ。
+
+<br>ブドウ品種「サンジョベーゼ」を<br>1週間ほど遅く収穫することで熟度を高め、<br>濃厚でジューシーな<br>スタイルに仕上げた一本です。
+
+<br>ぎゅぎゅっと詰まった赤い果実と<br>プラム、リコリスが印象的。<br>しっかりした骨格があるので、<br>カクテルベースにもおすすめ。<br>氷を入れたりジュースで割ったりして、<br>カジュアルに楽しんで下さい。</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src= "images/メディチ エルメーテ クエルチオーリ レッジアーノ ランブルスコ セッコ.jpg" alt="メディチ エルメーテ クエルチオーリ レッジアーノ ランブルスコ セッコ">
+                        <span class="price">¥3,600</span>
+                    </div>
+                    <div class="menu-content">
+                        <h3>メディチ エルメーテ<br>クエルチオーリ<br>レッジアーノ<br>ランブルスコ セッコ<br>(Medici Ermete Quercioli Reggiano Lambrusco Secco)</h3>
+                        <p>イタリアを代表するワインの1つ、<br>ランブルスコ。<br>様々な料理に気軽に合わせたいなら、<br>辛口（セッコ）を選ぶのがベター。
+
+<br>こちらは現地イタリアでも<br>1位、2位を争う人気ランブルスコ。<br>微発泡のぷちぷちした刺激と、<br>イチゴやブドウを思わせる<br>たっぷりの果実味が印象的。<br>
+
+軽快な飲み口と心地よい酸味・苦味が<br>あらゆる食事と寄り添います。</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src= "images/トンノ カタラット シャルドネ.jpg" alt="トンノ カタラット シャルドネ">
+                        <span class="price">¥3,380</span>
+                    </div>
+                    <div class="menu-content">
+                        <h3>トンノ カタラット <br>シャルドネ<br>(Tonno Catarratto Chardonnay)</h3>
+                        <p>刺身からカルパッチョまで、<br>生魚と合うワインを探しているときは<br>こちらがおすすめ！<br>
+
+シチリアの土着ブドウ種、<br>「カタラット種」を<br>主体に作られた白ワインです。<br>グレープフルーツやメロン、リンゴに<br>トロピカルフルーツと、明るい果実の香り。<br>
+
+ミネラル感と心地よい酸味が爽やか。<br>万人受けするおいしさです。</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src= "images/クエルチオーリ・レッジアーノ・ランブルスコ・ドルチェ・ロザート.jpg" alt="クエルチオーリ・レッジアーノ・ランブルスコ・ドルチェ・ロザート">
+                        <span class="price">¥3,180</span>
+                    </div>
+                    <div class="menu-content">
+                        <h3>クエルチオーリ・<br>レッジアーノ・<br>ランブルスコ・ドルチェ・<br>ロザート<br>(Quercioli Reggiano Lambrusco Dolce Rosato)</h3>
+                        <p>珍しいロゼの甘口ランブルスコ。<br>サーモンピンク色のボディが目を引きます。<br>
+
+口いっぱいに広がる<br>キュートな甘さと果実味がたまりません！<br>鮮やかで華のあるボトルと味わいは<br>お花見や女子会にもぴったり！<br>
+
+生ハムを使った前菜や<br>ボロネーゼ、チーズとよく合います。<br>氷を入れても美味しくいただけますよ。</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src= "images/パスクァ ランブルスコ デッレミリア.jpg" alt="パスクァ ランブルスコ デッレミリア">
+                        <span class="price">¥3,500</span>
+                    </div>
+                    <div class="menu-content">
+                        <h3>パスクァ ランブルスコ <br>デッレミリア<br> (Pasqua Lambrusco dell'Emilia)</h3>
+                        <p>ピザのようにコーラやジュースを合わせて<br>食べたい料理には、<br>甘口のランブルスコが相性抜群！
+
+<br>しょっぱいものと甘いもので、<br>手が止まらなくなる組み合わせです。<br>その味わいはジューシー＆フルーティ！<br>
+
+まさに<br>大人のブドウジュースのようなおいしさ。<br>甘くて飲みやすいので、<br>ワインの渋みが苦手な方、<br>ワイン初心者さんにもおすすめです。</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src= "images/”レ・ヴァカンツェ” シャルドネ・フリッツァンテ.jpg" alt="”レ・ヴァカンツェ” シャルドネ・フリッツァンテ">
+                        <span class="price">¥3,480</span>
+                    </div>
+                    <div class="menu-content">
+                        <h3>”レ・ヴァカンツェ” <br>シャルドネ・フリッツァンテ<br>(Le Vacanze Chardonnay Frizzante)</h3>
+                        <p>食中酒にも食前酒にもおすすめなのが、<br>「フリッツァンテ」という<br>微発泡のスパークリングワイン。<br>
+
+前菜からパスタまで幅広い料理と<br>合わせることができるので、<br>現地でも気軽に飲まれていることが<br>多いワインなんです。<br>
+
+なんといっても特徴なのは、<br>水やジュースのように<br>ぐいぐい飲めちゃう軽さ。<br>フレッシュ＆フルーティな飲み口で<br>爽やかにいただけます。</p>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+            <div class="menu-button">
+                <a href="#" class="btn btn-secondary">全メニューを見る</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- アクセス -->
+    <section class="section access-section" id="access">
+        <div class="container">
+            <h2 class="section-title">店舗情報</h2>
+            <div class="access-content">
+                <div class="access-info">
+                    <h3>Trattoria Bella Pasta</h3>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <p class="info-label">住所</p>
+                            <p>〒530-0012 大阪府大阪市南区〇〇〇
+                                </p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <p class="info-label">営業時間</p>
+                            <p>ランチ: 11:30〜15:00 (L.O. 14:30)</p>
+                            <p>ディナー: 17:30〜22:00 (L.O. 21:00)</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <p class="info-label">電話番号</p>
+                            <p>TEL: 055-6374-abcd / FAX: 055-6374-abbb</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-train"></i>
+                        <div>
+                            <p class="info-label">アクセス</p>
+                            <p>大阪メトロ 梅田から 徒歩5分</p>
+                            <p>JR大阪駅から 徒歩5分</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="access-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d13116.345042123676!2d135.497479!3d34.72822!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzTCsDQzJzQxLjYiTiAxMzXCsDI5JzUwLjkiRQ!5e0!3m2!1sja!2sjp!4v1766037175624!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 予約 -->
+    <section class="section reservation-section" id="reservation">
+        <div class="container">
+            <h2 class="section-title">ご予約</h2>
+            <p class="section-subtitle">ご予約はお電話またはオンラインで承っております</p>
+
+            <div class="reservation-content">
+
+                <div class="reservation-info">
+                    <h3>ご予約について</h3>
+                    <p>当店は完全予約制ではございませんが、<br>ご予約いただくことでスムーズにご案内ができます。</p>
+                    <p>特別な記念日や宴会のご相談なども<br>お気軽にお問い合わせください。</p>
+
+                    <div class="phone-reservation">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <p>電話でのご予約</p>
+                            <p class="phone-number">055-6374-abcd</p>
+                        </div>
+                    </div>
+                        <div class="phone-reservation">
+                            <!-- 最新のXロゴは fa-x-twitter というクラス名です -->
+                            <i class="fa-brands fa-x-twitter fa-flip"></i>
+                            <span style="font-size: 18px;"><!-- エックス --></span>
+                                <div>
+                                    <!-- 修正ポイント：aタグの中にクリックしたい文字を入れる -->
+                                    <a href="x.html" target="_blank" rel="noopener noreferrer">ここをタップして公式Xへ</a>
+                                </div>
+                        </div>
+
+                        <div class="phone-reservation">
+                            <!-- 最新のXロゴは fa-instagram というクラス名です -->
+                            <i class="fa-brands fa-instagram fa-spin" style="color: #E4405F;"></i>
+                            <span style="font-size: 18px;"><!-- インスタグラム --></span>
+                                <div>
+                                    <!-- 修正ポイント：aタグの中にクリックしたい文字を入れる -->
+                                    <a href="instagram.html" target="_blank" rel="noopener noreferrer">ここをタップしてinstagramへ</a>
+                                </div>
+                        </div>
+
+                        <div class="phone-reservation">
+                            <!-- 最新のXロゴは fa-x-twitter というクラス名です -->
+                            <i class="fa-brands fa-facebook fa-spin" style="color: #1877F2;"></i>
+                            <span style="font-size: 18px;"><!-- フェイスブック --></span>
+                                <div>
+                                    <!-- 修正ポイント：aタグの中にクリックしたい文字を入れる -->
+                                    <a href="facebook.html" target="_blank" rel="noopener noreferrer">ここをタップしてfacebookへ</a>
+                                </div>
+                        </div>
+
+                    </div>
+
+
+
+                <form class="reservation-form" action="confirm.php" method="post">
+                    <h3>オンライン予約</h3>
+                    <div class="form-group">
+                        <label for="name">お名前</label>
+                        <input type="text" id="name" name="name" placeholder="山田 太郎" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">電話番号</label>
+                        <input type="tel" id="phone" name="phone" placeholder="090-1234-5678" required>
+                    </div>
+                    <div class="form-group">
+    <label for="date">来店日</label>
+    <input type="date" id="date" name="date" required min="<?php echo date('Y-m-d'); ?>">
+</div>
+                    <div class="form-group">
+                        <label for="time">来店時間</label>
+                        <select id="time" name="time" required>
+                            <option value="" disabled selected>選択してください</option>
+                            <option value="11:30">11:30</option>
+                            <option value="12:00">12:00</option>
+                            <option value="12:30">12:30</option>
+                            <option value="13:00">13:00</option>
+                            <option value="17:30">17:30</option>
+                            <option value="18:00">18:00</option>
+                            <option value="18:30">18:30</option>
+                            <option value="19:00">19:00</option>
+                            <option value="19:30">19:30</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">人数</label>
+                        <select id="guests" name="guests" required>
+                            <option value="" disabled selected>選択してください</option>
+                            <option value="1">1名</option>
+                            <option value="2">2名</option>
+                            <option value="3">3名</option>
+                            <option value="4">4名</option>
+                            <option value="5">5名</option>
+                            <option value="6">6名以上</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">予約を確認する</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- フッター -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+
+            <div class="footer-logo">
+                <h2>Trattoria Bella Pasta</h2>
+                <h4>本場イタリアンパスタ専門店</h4>
+            </div>
+
+            <div class="footer-links">
+
+                <div class="footer-nav">
+                    <h3>メニュー</h3>
+                    <ul>
+                        <li><a href="#home">ホーム</a></li>
+                        <li><a href="#about">当店について</a></li>
+                        <li><a href="#modal">Menu Gallery</a></li>
+                        <li><a href="#menu">メニュー</a></li>
+                        <li><a href="#wine">ワインリスト</a></li>
+                        <li><a href="#access">アクセス</a></li>
+                        <li><a href="#reservation">ご予約</a></li>
+                        <li>
+                            <a href="http://localhost/HW_htmlcss2/TrattoriaBellaPasta/index.php/2026/03/04/new/"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                当店ブログ
+                            </a>
+                        </li>
+                        <li>
+    <a href="http://localhost/HW_htmlcss2/TrattoriaBellaPasta/index.php/contact/" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       onclick="toggleMenu()">
+      Contact us
+    </a>
+  </li>
+                    </ul>
+                </div>
+
+                <div class="footer-info">
+                    <h3>店舗情報</h3>
+                    <p>〒530-0012 大阪府大阪市南区〇〇〇</p>
+                    <p>055-6374-abcd / FAX: 055-6374-abbb</p>
+                    <p>ランチ: 11:30〜15:00 (L.O. 14:30)</p>
+                    <p>ディナー: 17:30〜22:00 (L.O. 21:00)</p>
+                    <p>定休日: 毎週月曜日</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <h4>&copy; 2026 Trattoria Bella Pasta. All Rights Reserved.</h4>
+            <div class="social-icons">
+                <a href="#"
+                   id="back-to-top"
+                   class="back-to-top"
+                   aria-label="ページトップへ戻る">
+                    ページTOPへ戻る
+                </a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+
+
+<!-- ここに書く！（自作のJSより上に書くのが一般的です） -->
+<script src="js/lightbox-plus-jquery.min.js"></script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+<script>
+$(document).ready(function(){
+  $('.slider').slick({
+    autoplay: true,
+    autoplaySpeed: 3000,
+    dots: true,
+    arrows: true,
+    infinite: true
+  });
+});
+</script>
+
+
+<script>
+function toggleMenu() {
+    // IDが "nav-menu" の要素を探す
+    const nav = document.getElementById('nav-menu');
+    // CSSで設定した "active" クラスを付け外しする
+    nav.classList.toggle('active');
+}
+</script>
+
+
+<script>// カレンダーで過去日をクリックできないようにする
+const dateInput = document.getElementById('date');
+const today = new Date();
+const yyyy = today.getFullYear();
+const mm = String(today.getMonth() + 1).padStart(2, '0');
+const dd = String(today.getDate()).padStart(2, '0');
+dateInput.min = `${yyyy}-${mm}-${dd}`;
+
+</script>
+
+
+<script>
+const nameInput = document.getElementById('name');
+
+nameInput.addEventListener('input', () => {
+    // ひらがな・カタカナ・漢字・英字のみ（数字NG）
+    const regex = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}A-Za-z]+$/u;
+    if (!regex.test(nameInput.value)) {
+        nameInput.setCustomValidity("ひらがな、カタカナ、漢字、英字のみ使用できます（数字は禁止）");
+    } else {
+        nameInput.setCustomValidity(""); // OK
+    }
+});
+</script>
+
+<div class="form-group">
+    <label for="phone">電話番号</label>
+    <input type="text" id="phone" name="phone" required>
+</div>
+
+
+<script>// 電話番号には数字しか入れれないよ
+const phoneInput = document.getElementById('phone');
+
+phoneInput.addEventListener('input', () => {
+    // 数字のみ許可
+    const regex = /^[0-9]*$/;
+    if (!regex.test(phoneInput.value)) {
+        phoneInput.setCustomValidity("電話番号は数字のみ入力可能です");
+    } else {
+        phoneInput.setCustomValidity(""); // OK
+    }
+});
+</script>
+
+</body>
+</html>
